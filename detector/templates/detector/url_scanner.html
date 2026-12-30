@@ -1,0 +1,363 @@
+
+{% extends 'detector/base.html' %}
+
+{% block title %}
+URL Scanner | PhishGuard NG
+{% endblock %}
+
+{% block content %}
+
+<style>
+
+    /* =========================
+       URL SCANNER
+    ========================= */
+
+    .url-scanner-page {
+        padding: 60px 0;
+    }
+
+    .url-scanner-card {
+        background: var(--card);
+        color: white;
+        border-radius: 25px;
+        border: 1px solid var(--border);
+        backdrop-filter: blur(20px);
+        box-shadow: var(--shadow);
+    }
+
+    .url-scanner-card h1,
+    .url-scanner-card h2 {
+        color: white;
+    }
+
+    /* =========================
+       RESULT COLORS
+    ========================= */
+
+    .url-result-high {
+        border: 3px solid #dc3545 !important;
+        box-shadow: 0 0 30px rgba(220, 53, 69, 0.35);
+    }
+
+    .url-result-low {
+        border: 3px solid #198754 !important;
+        box-shadow: 0 0 30px rgba(25, 135, 84, 0.35);
+    }
+
+    .url-text-high {
+        color: #ff4d5e !important;
+    }
+
+    .url-text-low {
+        color: #35d07f !important;
+    }
+
+    .url-alert-high {
+        background: rgba(220, 53, 69, 0.12);
+        border: 1px solid #dc3545;
+        color: white;
+        border-radius: 15px;
+        padding: 25px;
+    }
+
+    .url-alert-low {
+        background: rgba(25, 135, 84, 0.12);
+        border: 1px solid #198754;
+        color: white;
+        border-radius: 15px;
+        padding: 25px;
+    }
+
+    .url-alert-high h4 {
+        color: #ff4d5e;
+    }
+
+    .url-alert-low h4 {
+        color: #35d07f;
+    }
+
+</style>
+
+
+<!-- =========================
+     URL SCANNER
+========================= -->
+
+<section class="url-scanner-page">
+
+    <div class="container">
+
+        <div class="row justify-content-center">
+
+            <div class="col-lg-10">
+
+                <div class="url-scanner-card p-5">
+
+                    <div class="text-center mb-5">
+
+                        <h1 class="fw-bold">
+                            AI URL Phishing Scanner
+                        </h1>
+
+                        <p class="text-muted">
+                            Analyze suspicious websites using
+                            PhishGuard NG machine learning models.
+                        </p>
+
+                    </div>
+
+
+                    <form method="POST">
+
+                        {% csrf_token %}
+
+                        <div class="mb-4">
+
+                            <label class="form-label fw-bold">
+                                Website URL
+                            </label>
+
+                            <input
+                                type="text"
+                                class="form-control form-control-lg"
+                                name="url"
+                                placeholder="https://example.com"
+                                value="{{ url }}"
+                                required
+                            >
+
+                        </div>
+
+
+                        <div class="text-center">
+
+                            <button
+                                type="submit"
+                                class="btn btn-primary btn-lg px-5"
+                            >
+                                Analyze URL
+                            </button>
+
+                        </div>
+
+                    </form>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+{% if result %}
+
+<!-- =========================
+     AI ANALYSIS REPORT
+========================= -->
+
+<section class="pb-5">
+
+    <div class="container">
+
+        <div class="row justify-content-center">
+
+            <div class="col-lg-10">
+
+
+                <div class="url-scanner-card p-5
+
+                    {% if risk == 'High' %}
+                        url-result-high
+                    {% else %}
+                        url-result-low
+                    {% endif %}
+
+                ">
+
+
+                    <h2 class="text-center mb-4">
+                        AI Analysis Report
+                    </h2>
+
+                    <hr>
+
+
+                    <!-- CLASSIFICATION + CONFIDENCE -->
+
+                    <div class="row text-center mb-4">
+
+                        <div class="col-md-6">
+
+                            <h5>
+                                Classification
+                            </h5>
+
+                            <h3
+                                class="{% if risk == 'High' %}
+                                    url-text-high
+                                {% else %}
+                                    url-text-low
+                                {% endif %}"
+                            >
+
+                                {{ result }}
+
+                            </h3>
+
+                        </div>
+
+
+                        <div class="col-md-6">
+
+                            <h5>
+                                Confidence
+                            </h5>
+
+                            <h3>
+                                {{ confidence }}%
+                            </h3>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- RISK + MODEL -->
+
+                    <div class="row text-center mb-4">
+
+                        <div class="col-md-6">
+
+                            <h5>
+                                Risk Level
+                            </h5>
+
+                            <h3
+                                class="{% if risk == 'High' %}
+                                    url-text-high
+                                {% else %}
+                                    url-text-low
+                                {% endif %}"
+                            >
+
+                                {{ risk }}
+
+                            </h3>
+
+                        </div>
+
+
+                        <div class="col-md-6">
+
+                            <h5>
+                                Model Used
+                            </h5>
+
+                            <h3>
+                                {{ model }}
+                            </h3>
+
+                        </div>
+
+                    </div>
+
+
+                    <hr>
+
+
+                    <!-- =========================
+                         HIGH RISK RESULT
+                    ========================= -->
+
+                    {% if risk == "High" %}
+
+                    <div class="url-alert-high">
+
+                        <h4 class="mb-3">
+                            ⚠ High Risk Detected
+                        </h4>
+
+                        <p>
+                            {{ recommendation }}
+                        </p>
+
+                        <ul>
+
+                            <li>
+                                Avoid visiting this website.
+                            </li>
+
+                            <li>
+                                Do not enter passwords or personal information.
+                            </li>
+
+                            <li>
+                                Do not submit payment details.
+                            </li>
+
+                            <li>
+                                Verify the website source before continuing.
+                            </li>
+
+                        </ul>
+
+                    </div>
+
+
+                    <!-- =========================
+                         LOW RISK RESULT
+                    ========================= -->
+
+                    {% else %}
+
+                    <div class="url-alert-low">
+
+                        <h4 class="mb-3">
+                            ✓ Low Risk Detected
+                        </h4>
+
+                        <p>
+                            {{ recommendation }}
+                        </p>
+
+                        <ul>
+
+                            <li>
+                                No major phishing indicators detected.
+                            </li>
+
+                            <li>
+                                The website appears safe.
+                            </li>
+
+                            <li>
+                                Continue browsing with normal security awareness.
+                            </li>
+
+                        </ul>
+
+                    </div>
+
+                    {% endif %}
+
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+{% endif %}
+
+{% endblock %}
+```

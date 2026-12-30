@@ -1,0 +1,262 @@
+{% extends 'detector/base.html' %}
+
+{% block title %}
+Email Scanner | PhishGuard NG
+{% endblock %}
+
+
+{% block content %}
+
+
+<section class="scanner-page">
+
+    <div class="container">
+
+        <div class="row justify-content-center">
+
+            <div class="col-lg-10">
+
+
+                <div class="scanner-card p-5">
+
+
+                    <div class="text-center mb-5">
+
+
+                        <h1 class="fw-bold">
+                            AI Email Phishing Scanner
+                        </h1>
+
+
+                        <p class="text-muted">
+                            Analyze suspicious emails using Machine Learning.
+                        </p>
+
+
+                    </div>
+
+
+
+
+                    <form method="POST">
+
+
+                        {% csrf_token %}
+
+
+
+                        <div class="mb-4">
+
+
+                            <label class="form-label fw-bold">
+
+                                Email Subject
+
+                            </label>
+
+
+
+                            <input
+
+                                type="text"
+
+                                class="form-control form-control-lg"
+
+                                name="subject"
+
+                                placeholder="Enter email subject..."
+
+                                required>
+
+
+                        </div>
+
+
+
+
+
+                        <div class="mb-4">
+
+
+                            <label class="form-label fw-bold">
+
+                                Email Body
+
+                            </label>
+
+
+
+                            <textarea
+
+                                class="form-control"
+
+                                rows="10"
+
+                                name="body"
+
+                                placeholder="Paste the email body here..."
+
+                                required>{{ email_text }}</textarea>
+
+
+                        </div>
+
+
+
+
+
+                        <div class="text-center">
+
+
+                            <button class="btn btn-primary btn-lg px-5">
+
+                                Analyze Email
+
+                            </button>
+
+
+                        </div>
+
+
+
+                    </form>
+
+
+
+                </div>
+
+
+            </div>
+
+
+        </div>
+
+
+    </div>
+
+
+</section>
+
+
+
+
+
+
+{% if result %}
+
+
+
+<section class="pb-5">
+
+
+<div class="container">
+
+
+<div class="row justify-content-center">
+
+
+<div class="col-lg-10">
+
+
+
+<div class="scanner-card p-5">
+
+
+<h2 class="text-center mb-4">
+
+AI Analysis Report
+
+</h2>
+
+
+<hr>
+
+
+
+
+<div class="text-center">
+
+
+<h3
+class="{% if risk == 'High' %}text-danger{% else %}text-success{% endif %}">
+
+{{ result }}
+
+</h3>
+
+
+
+<p>
+
+<strong>Model Used:</strong>
+
+{{ model }}
+
+</p>
+
+
+
+
+<p>
+
+<strong>Confidence:</strong>
+
+{{ confidence }}%
+
+</p>
+
+
+
+
+<p>
+
+<strong>Risk Level:</strong>
+
+<span
+class="{% if risk == 'High' %}text-danger{% else %}text-success{% endif %}">
+
+{{ risk }}
+
+</span>
+
+
+</p>
+
+
+
+
+<p>
+
+{{ recommendation }}
+
+</p>
+
+
+
+</div>
+
+
+
+</div>
+
+
+
+</div>
+
+
+</div>
+
+
+</div>
+
+
+</section>
+
+
+
+{% endif %}
+
+
+
+
+{% endblock %}

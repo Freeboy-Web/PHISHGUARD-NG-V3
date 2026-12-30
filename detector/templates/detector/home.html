@@ -1,0 +1,364 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PhishGuard NG | AI Cybersecurity Platform</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{% static 'detector/css/style.css' %}">
+</head>
+
+<body>
+
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg">
+        <div class="container">
+
+            <a class="navbar-brand" href="{% url 'home' %}">
+                <i class="fas fa-shield-alt"></i>
+                PhishGuard NG
+            </a>
+
+            <button class="navbar-toggler"
+                    type="button"
+                    data-bs-toggle="collapse"
+                    data-bs-target="#menu"
+                    aria-controls="menu"
+                    aria-expanded="false"
+                    aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="menu">
+                <ul class="navbar-nav ms-auto">
+
+                    <li class="nav-item">
+                        <a class="nav-link active" href="{% url 'home' %}">Home</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="{% url 'email_scanner' %}">Email Scanner</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="{% url 'url_scanner' %}">URL Scanner</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="{% url 'model_comparison' %}">Model Comparison</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="{% url 'history' %}">History</a>
+                    </li>
+
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <div class="row align-items-center">
+
+                <div class="col-lg-7 fade-up">
+
+                    <span class="ai-badge mb-4">
+                        <i class="fas fa-circle-check"></i>
+                        AI-Powered Cybersecurity
+                    </span>
+
+                    <h1>
+                        Protect Yourself from
+                        <span>Phishing Attacks</span>
+                    </h1>
+
+                    <p>
+                        PhishGuard NG uses machine learning to analyse suspicious
+                        emails and URLs, helping users identify potential phishing
+                        threats in Nigeria's digital landscape.
+                    </p>
+
+                    <div class="hero-buttons mt-4">
+
+                        <a href="{% url 'email_scanner' %}"
+                           class="btn btn-primary me-3">
+                            <i class="fas fa-envelope me-2"></i>
+                            Scan Email
+                        </a>
+
+                        <a href="{% url 'url_scanner' %}"
+                           class="btn btn-outline-info">
+                            <i class="fas fa-link me-2"></i>
+                            Scan URL
+                        </a>
+
+                    </div>
+
+                    <div class="hero-trust mt-4">
+                        <span>
+                            <i class="fas fa-check-circle me-2"></i>
+                            Machine Learning Detection
+                        </span>
+
+                        <span class="ms-3">
+                            <i class="fas fa-shield-alt me-2"></i>
+                            Email and URL Protection
+                        </span>
+                    </div>
+
+                </div>
+
+                <!-- Animated Cyber Globe -->
+                <div class="col-lg-5 text-center mt-5 mt-lg-0 fade-up">
+
+                    <div class="globe-container">
+
+                        <canvas id="networkGlobe"
+                                aria-label="Animated cybersecurity network globe"
+                                role="img">
+                        </canvas>
+
+                        <div class="globe-overlay">
+                            <h3>PhishGuard NG</h3>
+                            <p>AI Threat Monitoring</p>
+
+                            <div class="status">
+                                <span class="dot"></span>
+                                Detection System Active
+                            </div>
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Statistics Section -->
+    <section class="stats-section">
+        <div class="container">
+            <div class="row g-4">
+
+                <div class="col-md-4">
+                    <div class="stat-card">
+                        <i class="fas fa-shield-virus"></i>
+                        <h3>{{ total_threats|default:0 }}</h3>
+                        <p>Threats Detected</p>
+                    </div>
+                </div>
+
+                <div class="col-md-4">
+                    <div class="stat-card">
+                        <i class="fas fa-envelope"></i>
+                        <h3>{{ total_emails|default:0 }}</h3>
+                        <p>Emails Scanned</p>
+                    </div>
+                </div>
+
+                <div class="col-md-4">
+                    <div class="stat-card">
+                        <i class="fas fa-link"></i>
+                        <h3>{{ total_urls|default:0 }}</h3>
+                        <p>URLs Scanned</p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Threat Detection Features -->
+    <section class="features">
+        <div class="container">
+
+            <div class="section-title">
+                <h2>Intelligent Threat Detection</h2>
+                <p>
+                    Analyse suspicious messages and web addresses before
+                    interacting with them.
+                </p>
+            </div>
+
+            <div class="row g-4">
+
+                <div class="col-lg-6">
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-envelope-open-text"></i>
+                        </div>
+
+                        <h4>Email Phishing Detection</h4>
+
+                        <p>
+                            Examine email content using machine learning
+                            techniques to identify suspicious messages and
+                            potential phishing attempts.
+                        </p>
+
+                        <a href="{% url 'email_scanner' %}" class="feature-link">
+                            Scan an Email
+                            <i class="fas fa-arrow-right ms-2"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="col-lg-6">
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-globe"></i>
+                        </div>
+
+                        <h4>Malicious URL Detection</h4>
+
+                        <p>
+                            Inspect URL characteristics to help distinguish
+                            suspicious links from potentially legitimate
+                            web addresses.
+                        </p>
+
+                        <a href="{% url 'url_scanner' %}" class="feature-link">
+                            Scan a URL
+                            <i class="fas fa-arrow-right ms-2"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="col-lg-6">
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-chart-column"></i>
+                        </div>
+
+                        <h4>Model Performance Comparison</h4>
+
+                        <p>
+                            Explore the comparative performance of the
+                            machine learning models used for phishing
+                            detection.
+                        </p>
+
+                        <a href="{% url 'model_comparison' %}" class="feature-link">
+                            View Comparison
+                            <i class="fas fa-arrow-right ms-2"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="col-lg-6">
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-clock-rotate-left"></i>
+                        </div>
+
+                        <h4>Scan History</h4>
+
+                        <p>
+                            Review previously recorded detection results
+                            from your scan history.
+                        </p>
+
+                        <a href="{% url 'history' %}" class="feature-link">
+                            View History
+                            <i class="fas fa-arrow-right ms-2"></i>
+                        </a>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Recent Scan Activity -->
+    <section class="recent-scans-section py-5">
+        <div class="container">
+
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <div>
+                    <span class="section-label">Activity</span>
+                    <h2>Recent Scan Activity</h2>
+                </div>
+
+                <a href="{% url 'history' %}" class="btn btn-outline-info">
+                    View All
+                    <i class="fas fa-arrow-right ms-2"></i>
+                </a>
+            </div>
+
+            <div class="recent-scans-card">
+
+                {% if recent_scans %}
+                    <div class="table-responsive">
+                        <table class="table">
+                            <thead>
+                                <tr>
+                                    <th>Scan Record</th>
+                                    <th>Details</th>
+                                </tr>
+                            </thead>
+
+                            <tbody>
+                                {% for scan in recent_scans %}
+                                    <tr>
+                                        <td>Scan {{ forloop.counter }}</td>
+                                        <td>Recorded in scan history</td>
+                                    </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                {% else %}
+                    <div class="empty-state text-center py-4">
+                        <i class="fas fa-inbox"></i>
+                        <h5>No Recent Scans</h5>
+                        <p>Your scan activity will appear here when available.</p>
+                    </div>
+                {% endif %}
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer-section">
+        <div class="container">
+
+            <div class="row align-items-center">
+
+                <div class="col-md-6">
+                    <a class="footer-brand" href="{% url 'home' %}">
+                        <i class="fas fa-shield-alt me-2"></i>
+                        PhishGuard NG
+                    </a>
+
+                    <p class="mt-3">
+                        Machine learning for phishing email and URL detection.
+                    </p>
+                </div>
+
+                <div class="col-md-6 text-md-end">
+                    <p>
+                        &copy; {% now "Y" %} PhishGuard NG.
+                        All rights reserved.
+                    </p>
+
+                    <p>Victor Michael in conjunction with OBA Empire</p>
+                </div>
+
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="{% static 'detector/js/main.js' %}"></script>
+
+</body>
+</html>

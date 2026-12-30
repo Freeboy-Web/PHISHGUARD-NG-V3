@@ -1,0 +1,2357 @@
+/* =====================================================
+   PHISHGUARD NG V3
+   CYBERSECURITY COMMAND CENTER UI
+===================================================== */
+
+*{
+
+    -webkit-font-smoothing:antialiased;
+
+    -moz-osx-font-smoothing:grayscale;
+
+}
+/* ===============================
+   ROOT VARIABLES
+================================ */
+
+:root{
+
+    --bg:#050F1C;
+    --bg-light:#081A2D;
+
+    --surface:rgba(16,36,58,0.75);
+    --surface-light:rgba(22,38,59,0.85);
+
+    --primary:#00B8FF;
+    --primary-dark:#008FCC;
+
+    --success:#00C853;
+    --danger:#FF4D4F;
+    --warning:#FFC107;
+
+    --text:#F5F9FF;
+    --muted:#9FB3C8;
+
+    --border:rgba(255,255,255,0.08);
+
+    --shadow:
+    0 20px 50px rgba(0,0,0,0.45);
+
+    --glow:
+    0 0 30px rgba(0,184,255,0.35);
+
+    --radius:20px;
+
+    --transition:.35s ease;
+
+}
+
+
+
+/* ===============================
+   RESET
+================================ */
+
+*{
+
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+
+}
+
+
+html{
+
+    scroll-behavior:smooth;
+
+}
+
+
+body{
+
+    background:
+    radial-gradient(
+        circle at top right,
+        rgba(0,184,255,0.15),
+        transparent 30%
+    ),
+    var(--bg);
+
+    color:var(--text);
+
+    font-family:'Poppins',sans-serif;
+
+    overflow-x:hidden;
+
+}
+
+
+
+a{
+
+    text-decoration:none;
+
+}
+
+
+img{
+
+    max-width:100%;
+
+}
+
+
+
+section{
+
+    padding:90px 0;
+
+}
+
+
+/* =====================================
+   NAVBAR LOGO
+===================================== */
+
+.navbar-brand{
+    display:flex;
+    align-items:center;
+    gap:12px;
+    font-size:1.4rem;
+    font-weight:700;
+    color:#fff !important;
+}
+
+.navbar-logo{
+
+    width:48px;
+    height:48px;
+
+    object-fit:contain;
+
+    border-radius:50%;
+
+    transition:.4s ease;
+
+    filter:
+        drop-shadow(0 0 12px rgba(0,184,255,.6));
+
+}
+
+.navbar-logo:hover{
+
+    transform:rotate(15deg) scale(1.08);
+
+    filter:
+        drop-shadow(0 0 22px rgba(0,184,255,1));
+
+}
+
+.brand-text{
+
+    color:#ffffff;
+    font-weight:700;
+    letter-spacing:.5px;
+
+}
+/* ===============================
+   NAVBAR
+================================ */
+
+.navbar {
+
+    position: fixed;
+    top: 15px;
+    left: 50%;
+    transform: translateX(-50%);
+
+    width: 95%;
+    max-width: 1400px;
+
+    z-index: 9999;
+
+    border-radius: 18px;
+
+    background: rgba(5,15,28,.70);
+
+    backdrop-filter: blur(18px);
+
+    border: 1px solid rgba(255,255,255,.08);
+
+}
+
+.navbar-nav .nav-link{
+
+    color:#ffffff !important;
+
+    font-weight:500;
+
+    margin-left:12px;
+
+    transition:.3s ease;
+
+}
+
+.navbar-nav .nav-link:hover{
+
+    color:var(--primary) !important;
+
+}
+
+.navbar-nav .nav-link.active{
+
+    color:var(--primary) !important;
+
+}
+
+.navbar-brand{
+
+    color:#ffffff !important;
+
+}
+
+.navbar-toggler{
+
+    border-color:rgba(255,255,255,.25);
+
+}
+
+.navbar-toggler-icon{
+
+    filter:invert(1);
+
+}
+
+
+/* ===============================
+   HERO SECTION
+================================ */
+
+
+.hero{
+
+
+    min-height:100vh;
+
+
+    display:flex;
+
+    align-items:center;
+
+
+    position:relative;
+
+
+    overflow:hidden;
+
+
+    padding-top:100px;
+
+
+    background:
+
+
+    linear-gradient(
+        135deg,
+        #050F1C,
+        #0A223A
+    );
+
+
+}
+
+
+
+/* Animated Grid */
+
+
+.hero::before{
+
+
+    content:"";
+
+
+    position:absolute;
+
+
+    inset:0;
+
+
+    background-image:
+
+
+    linear-gradient(
+        rgba(0,184,255,.05) 1px,
+        transparent 1px
+    ),
+
+
+    linear-gradient(
+        90deg,
+        rgba(0,184,255,.05) 1px,
+        transparent 1px
+    );
+
+
+    background-size:
+
+    50px 50px;
+
+
+    animation:
+
+    gridMove 20s linear infinite;
+
+
+}
+.hero::after{
+
+    content:"";
+
+    position:absolute;
+
+    width:900px;
+    height:900px;
+
+    right:-300px;
+    top:-250px;
+
+    background:
+
+    radial-gradient(circle,
+    rgba(0,184,255,.18),
+    transparent 70%);
+
+    filter:blur(80px);
+
+    animation:heroGlow 8s ease-in-out infinite;
+
+}
+@keyframes heroGlow{
+
+    0%{
+
+        transform:scale(1);
+
+    }
+
+    50%{
+
+        transform:scale(1.12);
+
+    }
+
+    100%{
+
+        transform:scale(1);
+
+    }
+
+}
+
+
+
+@keyframes gridMove{
+
+
+    from{
+
+        transform:translateY(0);
+
+    }
+
+
+    to{
+
+        transform:translateY(50px);
+
+    }
+
+
+}
+/* ===============================
+   HERO CONTENT
+================================ */
+
+
+.hero h1{
+
+    font-size:4rem;
+
+    line-height:1.15;
+
+    font-weight:800;
+
+    margin-bottom:25px;
+
+
+}
+
+
+
+.hero h1 span{
+
+    color:var(--primary);
+
+    text-shadow:
+
+    0 0 25px rgba(0,184,255,.5);
+
+}
+
+
+
+.hero p{
+
+    color:var(--muted);
+
+    font-size:1.15rem;
+
+    line-height:1.8;
+
+    max-width:600px;
+
+}
+
+
+
+/* AI STATUS BADGE */
+
+
+.ai-badge{
+
+
+    display:inline-flex;
+
+    align-items:center;
+
+    gap:8px;
+
+
+    padding:10px 20px;
+
+
+    border-radius:50px;
+
+
+    background:
+
+    rgba(0,200,83,.12);
+
+
+    border:
+
+    1px solid rgba(0,200,83,.35);
+
+
+    color:#8CFFB3;
+
+
+    font-size:.9rem;
+    animation: aiPulse 3s infinite;
+
+
+}
+
+
+
+.ai-badge::first-letter{
+
+    color:var(--success);
+
+}
+@keyframes aiPulse{
+
+    0%{
+
+        box-shadow:
+
+        0 0 0 rgba(0,200,83,0);
+
+    }
+
+    50%{
+
+        box-shadow:
+
+        0 0 25px rgba(0,200,83,.35);
+
+    }
+
+    100%{
+
+        box-shadow:
+
+        0 0 0 rgba(0,200,83,0);
+
+    }
+
+}
+
+
+
+/* BUTTONS */
+
+
+.btn{
+
+    border-radius:14px;
+
+    padding:14px 30px;
+
+    font-weight:600;
+
+    transition:var(--transition);
+
+}
+
+
+
+.btn-primary{
+
+    background:
+
+    linear-gradient(
+        135deg,
+        #00B8FF,
+        #008FCC
+    );
+
+    color:white;
+
+    box-shadow:
+
+    0 0 20px rgba(0,184,255,.25);
+
+}
+
+
+.btn-primary:hover{
+
+    transform:translateY(-5px);
+
+    box-shadow:
+
+    0 0 35px rgba(0,184,255,.55);
+
+}
+
+
+.btn-outline-info{
+
+
+    border:
+
+    1px solid var(--primary);
+
+
+    color:var(--primary);
+
+
+}
+
+
+
+.btn-outline-info:hover{
+
+
+    background:var(--primary);
+
+    color:#00111D;
+
+
+    box-shadow:var(--glow);
+
+
+}
+
+
+
+/* ===============================
+   CYBER GLOBE AREA
+================================ */
+
+
+.globe-container{
+
+
+    position:relative;
+
+
+    width:450px;
+
+    height:450px;
+
+
+    margin:auto;
+
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+
+
+}
+
+
+
+#networkGlobe{
+
+
+    width:100%;
+
+    height:100%;
+
+
+}
+
+
+
+/* Globe glow */
+
+
+.globe-container::before{
+
+
+    content:"";
+
+
+    position:absolute;
+
+
+    width:300px;
+
+    height:300px;
+
+
+    border-radius:50%;
+
+
+    background:
+
+    rgba(0,184,255,.18);
+
+
+    filter:blur(80px);
+
+
+    z-index:-1;
+
+
+}
+
+
+
+/* Globe Text */
+
+
+.globe-overlay{
+
+
+    position:absolute;
+
+
+    text-align:center;
+
+
+    pointer-events:none;
+
+
+}
+
+
+
+.globe-overlay h3{
+
+
+    color:var(--primary);
+
+
+    font-size:1.5rem;
+
+
+    text-shadow:
+
+    0 0 15px rgba(0,184,255,.7);
+
+
+}
+
+
+
+.globe-overlay p{
+
+
+    color:var(--muted);
+
+
+    font-size:.85rem;
+
+
+}
+
+
+
+.status{
+
+
+    margin-top:15px;
+
+
+    padding:10px 18px;
+
+
+    border-radius:50px;
+
+
+    background:
+
+    rgba(0,184,255,.12);
+
+
+    border:
+
+    1px solid rgba(0,184,255,.3);
+
+
+    font-size:.85rem;
+
+
+}
+
+
+
+.dot{
+
+
+    display:inline-block;
+
+
+    width:9px;
+
+    height:9px;
+
+
+    background:var(--success);
+
+
+    border-radius:50%;
+
+
+    margin-right:8px;
+
+
+    animation:pulse 1.5s infinite;
+
+
+}
+
+
+
+@keyframes pulse{
+
+
+    0%{
+
+        box-shadow:
+
+        0 0 0 0 rgba(0,200,83,.7);
+
+    }
+
+
+    70%{
+
+        box-shadow:
+
+        0 0 0 15px rgba(0,200,83,0);
+
+    }
+
+
+    100%{
+
+        box-shadow:
+
+        0 0 0 0 rgba(0,200,83,0);
+
+    }
+
+
+}
+
+
+
+/* ===============================
+   STATISTICS SECTION
+================================ */
+
+
+.stats-section{
+
+
+    background:
+
+    linear-gradient(
+        180deg,
+        transparent,
+        rgba(0,184,255,.05)
+    );
+
+
+}
+
+
+
+.section-title{
+
+
+    text-align:center;
+
+    margin-bottom:50px;
+
+
+}
+
+
+
+.section-title h2{
+
+
+    font-size:2.3rem;
+
+
+}
+
+
+
+.section-title p{
+
+
+    color:var(--muted);
+
+
+}
+
+
+
+.stats-grid{
+
+
+    display:grid;
+
+
+    grid-template-columns:
+
+    repeat(4,1fr);
+
+
+    gap:25px;
+
+
+}
+.stat-card::before{
+
+    content:"";
+
+    position:absolute;
+
+    top:0;
+    left:0;
+
+    width:100%;
+    height:3px;
+
+    background:
+
+    linear-gradient(
+
+        90deg,
+
+        transparent,
+
+        #00B8FF,
+
+        transparent
+
+    );
+
+}
+
+
+
+.stat-card{
+
+
+    background:
+
+    var(--surface);
+
+
+    backdrop-filter:blur(15px);
+
+
+    border:
+
+    1px solid var(--border);
+
+
+    border-radius:
+
+    var(--radius);
+
+
+    padding:35px 20px;
+
+
+    text-align:center;
+
+
+    box-shadow:
+
+    var(--shadow);
+
+
+    transition:
+
+    var(--transition);
+    overflow: hidden;
+
+
+}
+
+
+
+.stat-card:hover{
+
+
+    transform:translateY(-10px);
+
+
+    box-shadow:
+
+    var(--glow);
+
+
+}
+
+
+
+.stat-card i{
+
+
+    font-size:2.5rem;
+
+
+    color:var(--primary);
+
+
+}
+
+
+
+.stat-card h3{
+
+
+    margin-top:20px;
+
+
+    font-size:2.5rem;
+
+
+    color:white;
+
+
+}
+
+
+
+.stat-card p{
+
+
+    color:var(--muted);
+
+
+}
+/* ===============================
+   LIVE THREAT FEED
+================================ */
+
+
+.threat-feed{
+
+    background:
+
+    rgba(0,184,255,.03);
+
+}
+
+
+
+.feed-box{
+
+
+    max-width:900px;
+
+
+    margin:auto;
+
+
+    background:
+
+    var(--surface);
+
+
+    border:
+
+    1px solid var(--border);
+
+
+    border-radius:
+
+    var(--radius);
+
+
+    padding:30px;
+
+
+    backdrop-filter:
+
+    blur(15px);
+
+
+    box-shadow:
+
+    var(--shadow);
+
+
+}
+
+
+
+.feed-item{
+
+
+    display:flex;
+
+
+    align-items:center;
+
+
+    gap:15px;
+
+
+    padding:18px;
+
+
+    margin-bottom:15px;
+
+
+    background:
+
+    rgba(255,255,255,.03);
+
+
+    border-radius:14px;
+
+
+    color:#dbe7f5;
+
+
+    transition:
+
+    var(--transition);
+
+
+}
+
+
+
+.feed-item:hover{
+
+
+    transform:translateX(10px);
+
+
+    background:
+
+    rgba(0,184,255,.08);
+
+
+}
+
+
+
+.feed-dot{
+
+
+    width:10px;
+
+    height:10px;
+
+
+    background:
+
+    var(--success);
+
+
+    border-radius:50%;
+
+
+    box-shadow:
+
+    0 0 15px var(--success);
+
+
+    animation:pulse 1.5s infinite;
+
+
+}
+
+
+
+
+
+/* ===============================
+   FEATURES
+================================ */
+
+
+.features{
+
+
+    background:
+
+    linear-gradient(
+
+        180deg,
+
+        rgba(0,184,255,.04),
+
+        transparent
+
+    );
+
+
+}
+
+
+
+.feature-card{
+
+
+    height:100%;
+
+
+    padding:35px;
+
+
+    border-radius:
+
+    var(--radius);
+
+
+    background:
+
+    var(--surface);
+
+
+    border:
+
+    1px solid var(--border);
+
+
+    backdrop-filter:
+
+    blur(15px);
+
+
+    transition:
+
+    var(--transition);
+
+
+}
+
+
+
+.feature-card:hover{
+
+
+    transform:
+
+    translateY(-10px);
+
+
+    border-color:
+
+    rgba(0,184,255,.5);
+
+
+    box-shadow:
+
+    var(--glow);
+
+
+}
+
+
+
+.feature-icon{
+
+
+    width:65px;
+
+
+    height:65px;
+
+
+    display:flex;
+
+
+    align-items:center;
+
+
+    justify-content:center;
+
+
+    border-radius:18px;
+
+
+    background:
+
+    rgba(0,184,255,.12);
+
+
+    color:
+
+    var(--primary);
+
+
+    font-size:2rem;
+
+
+    margin-bottom:25px;
+    animation: floatIcon 4s ease-in-out infinite;
+
+
+}
+@keyframes floatIcon{
+
+    0%{
+
+        transform:translateY(0);
+
+    }
+
+    50%{
+
+        transform:translateY(-8px);
+
+    }
+
+    100%{
+
+        transform:translateY(0);
+
+    }
+
+}
+
+
+
+.feature-card h4{
+
+
+    margin-bottom:15px;
+
+
+}
+
+
+
+.feature-card p{
+
+
+    color:
+
+    var(--muted);
+
+
+    line-height:1.7;
+
+
+}
+
+
+
+
+
+/* ===============================
+   FOOTER
+================================ */
+
+
+footer{
+
+
+    background:
+
+    #030A13;
+
+
+    border-top:
+
+    1px solid var(--border);
+
+
+    color:
+
+    var(--muted);
+
+
+}
+
+
+
+footer strong{
+
+
+    color:
+
+    white;
+
+
+}
+
+
+
+
+
+/* ===============================
+   SCROLLBAR
+================================ */
+
+
+::-webkit-scrollbar{
+
+
+    width:10px;
+
+
+}
+
+
+
+::-webkit-scrollbar-track{
+
+
+    background:#050F1C;
+
+
+}
+
+
+
+::-webkit-scrollbar-thumb{
+
+
+    background:
+
+    var(--primary);
+
+
+    border-radius:20px;
+
+
+}
+
+
+
+
+
+
+/* ===============================
+   RESPONSIVE DESIGN
+================================ */
+
+
+
+@media(max-width:1100px){
+
+
+    .stats-grid{
+
+
+        grid-template-columns:
+
+        repeat(2,1fr);
+
+
+    }
+
+
+
+    .hero h1{
+
+
+        font-size:3.2rem;
+
+
+    }
+
+
+}
+
+
+
+@media(max-width:992px){
+
+
+    .hero{
+
+
+        text-align:center;
+
+
+    }
+
+
+
+    .hero p{
+
+
+        margin:auto;
+
+
+    }
+
+
+
+    .globe-container{
+
+
+        margin-top:50px;
+
+
+        width:350px;
+
+
+        height:350px;
+
+
+    }
+
+
+
+}
+
+
+
+@media(max-width:600px){
+
+
+    section{
+
+
+        padding:60px 0;
+
+
+    }
+
+
+
+    .hero h1{
+
+
+        font-size:2.3rem;
+
+
+    }
+
+
+
+    .stats-grid{
+
+
+        grid-template-columns:
+
+        1fr;
+
+
+    }
+
+
+
+    .globe-container{
+
+
+        width:290px;
+
+
+        height:290px;
+
+
+    }
+
+
+
+    .feed-item{
+
+
+        font-size:.9rem;
+
+
+    }
+
+
+}
+/* ===============================
+   ANIMATION UTILITIES
+================================ */
+
+
+.fade-up{
+
+    animation:fadeUp .8s ease forwards;
+
+}
+
+
+
+@keyframes fadeUp{
+
+
+    from{
+
+        opacity:0;
+
+        transform:translateY(30px);
+
+    }
+
+
+    to{
+
+        opacity:1;
+
+        transform:translateY(0);
+
+    }
+
+}
+
+
+
+
+.fade-left{
+
+
+    animation:
+
+    fadeLeft .8s ease forwards;
+
+
+}
+
+
+
+@keyframes fadeLeft{
+
+
+    from{
+
+        opacity:0;
+
+        transform:translateX(-40px);
+
+    }
+
+
+    to{
+
+        opacity:1;
+
+        transform:translateX(0);
+
+    }
+
+
+}
+
+
+
+
+.fade-right{
+
+
+    animation:
+
+    fadeRight .8s ease forwards;
+
+
+}
+
+
+
+@keyframes fadeRight{
+
+
+    from{
+
+        opacity:0;
+
+        transform:translateX(40px);
+
+    }
+
+
+    to{
+
+        opacity:1;
+
+        transform:translateX(0);
+
+    }
+
+
+}
+
+
+
+
+/* ===============================
+   FLOATING PARTICLES
+================================ */
+
+
+.particle{
+
+
+    position:absolute;
+
+
+    width:6px;
+
+    height:6px;
+
+
+    background:
+
+    var(--primary);
+
+
+    border-radius:50%;
+
+
+    box-shadow:
+
+    0 0 15px var(--primary);
+
+
+    animation:
+
+    floatParticle linear infinite;
+
+
+}
+
+
+
+@keyframes floatParticle{
+
+
+    0%{
+
+
+        transform:
+
+        translateY(0);
+
+
+        opacity:0;
+
+
+    }
+
+
+    50%{
+
+
+        opacity:1;
+
+
+    }
+
+
+    100%{
+
+
+        transform:
+
+        translateY(-150px);
+
+
+        opacity:0;
+
+
+    }
+
+
+}
+
+
+
+
+
+/* ===============================
+   GLASS PANEL
+================================ */
+
+
+.glass{
+
+
+    background:
+
+    rgba(255,255,255,.05);
+
+
+    backdrop-filter:
+
+    blur(20px);
+
+
+    border:
+
+    1px solid var(--border);
+
+
+    border-radius:
+
+    var(--radius);
+
+
+}
+
+
+
+
+
+/* ===============================
+   GLOW EFFECTS
+================================ */
+
+
+.glow{
+
+
+    box-shadow:
+
+    0 0 30px rgba(0,184,255,.35);
+
+
+}
+
+
+
+.text-glow{
+
+
+    color:
+
+    var(--primary);
+
+
+    text-shadow:
+
+    0 0 20px rgba(0,184,255,.6);
+
+
+}
+
+
+
+
+
+/* ===============================
+   LOADING EFFECT
+================================ */
+
+
+.loading-dot{
+
+
+    width:8px;
+
+
+    height:8px;
+
+
+    display:inline-block;
+
+
+    background:
+
+    var(--primary);
+
+
+    border-radius:50%;
+
+
+    animation:
+
+    loading 1.2s infinite;
+
+
+}
+
+
+
+.loading-dot:nth-child(2){
+
+    animation-delay:.2s;
+
+}
+
+
+
+.loading-dot:nth-child(3){
+
+    animation-delay:.4s;
+
+}
+
+
+
+
+@keyframes loading{
+
+
+    0%,100%{
+
+        opacity:.3;
+
+        transform:scale(1);
+
+    }
+
+
+    50%{
+
+        opacity:1;
+
+        transform:scale(1.4);
+
+    }
+
+
+}
+
+
+
+
+
+/* ===============================
+   TABLE DESIGN (FOR HISTORY PAGE)
+================================ */
+
+
+.table-container{
+
+
+    background:
+
+    var(--surface);
+
+
+    border-radius:
+
+    var(--radius);
+
+
+    padding:25px;
+
+
+    overflow-x:auto;
+
+
+}
+
+
+
+table{
+
+
+    width:100%;
+
+
+    color:white;
+
+
+}
+
+
+
+th{
+
+
+    color:
+
+    var(--primary);
+
+
+    padding:15px;
+
+
+}
+
+
+
+td{
+
+
+    padding:15px;
+
+
+    border-bottom:
+
+    1px solid var(--border);
+
+
+}
+
+
+
+
+
+/* ===============================
+   SCANNER RESULT BOX
+================================ */
+
+
+.result-box{
+
+
+    background:
+
+    var(--surface);
+
+
+    border:
+
+    1px solid var(--border);
+
+
+    border-radius:
+
+    var(--radius);
+
+
+    padding:35px;
+
+
+    box-shadow:
+
+    var(--shadow);
+
+
+}
+
+
+
+.result-safe{
+
+
+    border-left:
+
+    5px solid var(--success);
+
+
+}
+
+
+
+.result-danger{
+
+
+    border-left:
+
+    5px solid var(--danger);
+
+
+}
+
+
+
+
+/* ===============================
+   CONFIDENCE METER
+================================ */
+
+
+.progress{
+
+
+    height:15px;
+
+
+    background:
+
+    #16263B;
+
+
+    border-radius:50px;
+
+
+    overflow:hidden;
+
+
+}
+
+
+
+.progress-bar{
+
+
+    background:
+
+    linear-gradient(
+
+        90deg,
+
+        var(--primary),
+
+        #00FFAA
+
+    );
+
+
+}
+
+
+
+
+
+/* ===============================
+   REMOVE DEFAULT BOOTSTRAP
+   CONFLICTS
+================================ */
+
+
+.container{
+
+
+    position:relative;
+
+    z-index:2;
+
+
+}
+
+
+
+.navbar-toggler{
+
+
+    border-color:
+
+    rgba(255,255,255,.2);
+
+
+}
+
+
+
+.navbar-toggler:focus{
+
+
+    box-shadow:
+
+    none;
+
+
+}
+.logo-img{
+
+    width:45px;
+    height:45px;
+    object-fit:contain;
+    display:block;
+
+}
+
+
+.navbar-brand{
+
+    gap:8px;
+
+}
+
+
+
+.navbar{
+
+    position:fixed;
+    top:15px;
+    left:50%;
+    transform:translateX(-50%);
+
+    width:95%;
+    max-width:1400px;
+
+    z-index:9999;
+
+    border-radius:18px;
+
+    background:rgba(5,15,28,.55);
+
+    backdrop-filter:blur(18px);
+
+    border:1px solid rgba(255,255,255,.08);
+
+    transition:.4s;
+
+}
+.navbar-brand img {
+
+    width:40px !important;
+
+    height:40px !important;
+
+    object-fit:contain;
+
+}
+/* ===========================
+   SCANNER PAGES
+=========================== */
+
+
+.card {
+
+    background: var(--card);
+    color: white;
+    border-radius: 20px;
+
+}
+
+
+.form-control{
+
+    background:rgba(5,15,28,.8)!important;
+
+    color:white!important;
+
+    border:1px solid rgba(0,184,255,.25);
+
+}
+
+
+.form-control::placeholder{
+
+    color:#718096;
+
+}
+
+
+.form-control:focus {
+
+    background: #0d1b2a;
+    color: white;
+    border-color: #00B8FF;
+    box-shadow: 0 0 10px rgba(0,184,255,0.4);
+
+}
+
+
+.form-label {
+
+    color: white;
+
+}
+
+
+.result-card {
+
+    margin-top: 30px;
+    padding: 30px;
+    border-radius: 20px;
+    background: var(--card);
+    color: white;
+
+}
+
+
+.result-card.danger {
+
+    border-left: 5px solid #FF4D4F;
+
+}
+
+
+.result-card.safe {
+
+    border-left: 5px solid #00C853;
+
+}
+/* ===============================
+   V3 SCANNER CARDS
+================================ */
+
+
+.scanner-card {
+
+    background: var(--card);
+
+    color: white;
+
+    border-radius: 25px;
+
+    border: 1px solid var(--border);
+
+    backdrop-filter: blur(20px);
+
+    box-shadow: var(--shadow);
+
+    transition: .35s ease;
+
+}
+
+
+/* Scanner result borders */
+
+.scanner-card.result-high {
+
+    border: 2px solid #dc3545 !important;
+
+    box-shadow: 0 0 25px rgba(220, 53, 69, 0.25);
+
+}
+
+
+.scanner-card.result-low {
+
+    border: 2px solid #198754 !important;
+
+    box-shadow: 0 0 25px rgba(25, 135, 84, 0.25);
+
+}
+
+
+.scanner-card:hover {
+
+    transform: translateY(-8px);
+
+    box-shadow: var(--glow);
+
+}
+
+
+.scanner-card h1,
+.scanner-card h2 {
+
+    color: white;
+
+    text-shadow:
+        0 0 20px rgba(0,184,255,.35);
+
+}
+
+
+.scanner-card h1 {
+
+    font-size: 2.5rem;
+
+}
+
+
+.text-muted {
+
+    color: var(--muted) !important;
+
+}
+
+/* ===============================
+   SCANNER PAGE
+================================ */
+
+.scanner-page{
+
+    min-height:100vh;
+
+    padding-top:140px;
+
+    padding-bottom:80px;
+
+    background:
+
+    radial-gradient(
+        circle at top right,
+        rgba(0,184,255,.12),
+        transparent 35%
+    );
+
+}
+/* Prevent navbar overlap */
+main,
+section:first-child{
+    padding-top:120px;
+}
+/* ===============================
+   CLEAR HISTORY BUTTON
+================================ */
+
+.clear-btn{
+
+    background:rgba(255,77,79,0.15);
+
+    border:1px solid rgba(255,77,79,0.5);
+
+    color:#FF6B6B;
+
+    padding:12px 25px;
+
+    border-radius:14px;
+
+    font-weight:600;
+
+    transition:.35s ease;
+
+}
+
+
+.clear-btn:hover{
+
+    background:#FF4D4F;
+
+    color:white;
+
+    transform:translateY(-3px);
+
+    box-shadow:0 0 25px rgba(255,77,79,.5);
+
+}
+
+/* PhishGuard NG brand colour */
+.navbar-brand {
+    color: #00B8FF !important;
+    text-shadow: 0 0 12px rgba(0, 184, 255, 0.35);
+}
+
+.navbar-brand:hover {
+    color: #ffffff !important;
+}
+
+.footer-brand {
+    color: #00B8FF !important;
+}
+
+
+
+/* ===============================
+   END OF PHISHGUARD NG V3 CSS
+================================ */
