@@ -8,15 +8,13 @@ import pandas as pd
 # ==========================================
 # MODEL PATHS
 # ==========================================
-
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 
-# Email models are stored inside models/models/
+# Email models
 EMAIL_DIR = os.path.join(BASE_DIR, "models", "models")
 
-# URL models are stored inside models/
+# URL models
 URL_DIR = os.path.join(BASE_DIR, "models")
-
 
 # ==========================================
 # LOAD EMAIL MODELS
